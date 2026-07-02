@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Error{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <div class="card border-0 shadow-sm text-center">
+                <div class="card-body p-4 p-md-5">
+                    <div class="d-flex align-items-center justify-content-center rounded-circle bg-danger bg-opacity-10 text-danger mx-auto mb-4"
+                         style="width: 72px; height: 72px; font-size: 2rem;">
+                        !
+                    </div>
+                    <h2 class="fw-bold mb-3">エラーが発生しました</h2>
+                    <p class="text-muted mb-4">{{ message if message else "予期しないエラーが発生しました。" }}</p>
+                    <a href="{{ url_for('hello') }}" class="btn btn-primary rounded-pill px-4">ホームへ戻る</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

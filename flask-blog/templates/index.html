@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-start gap-2 flex-wrap">
+        <a href="{{ url_for('logout') }}" role="button" class="btn btn-outline-secondary">ログアウト</a>
+    </div>
+    <div class="text-center mb-4">
+        <h2 class="mb-2">ひろの開発ブログ</h2>
+        <p class="text-muted mb-4">ようこそ、{{ current_user.username }}さん!日々の開発記録を共有します</p>
+    </div>
+
+    {% if posts %}
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+        {% for post in posts %}
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                {% if post.img_path %}
+                <img src="{{ url_for('static', filename='img/' + post.img_path) }}" alt="{{ post.title }}"
+                     class="card-img-top" style="height: 180px; object-fit: cover;">
+                {% endif %}
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{ post.title }}</h5>
+                    <p class="card-text text-muted flex-grow-1">{{ post.body[:10] }}...</p>
+                    <p class="card-text"><small class="text-muted">{{ post.created_at.strftime('%Y-%m-%d %H:%M') }}</small></p>
+                    <a href="{{ url_for('read_more', post_id=post.id) }}" class="btn btn-sm btn-primary">詳細</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-center text-muted my-5">まだ投稿がありません。</p>
+    {% endif %}
+</div>
+{% endblock %}
+
+<!-- 詳細ページには、投稿の詳細情報を表示する -->

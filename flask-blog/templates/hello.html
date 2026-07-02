@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Hello{% endblock %}
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% endblock %}
+{% block content %}
+<div class="hero">
+    <div class="hero-card">
+        <span class="hero-badge">✦ WELCOME</span>
+        <h1 class="hero-title">ひろの開発ブログ</h1>
+        <p class="hero-subtitle">私の日々の開発記録をぜひ見ていってください</p>
+        <div class="hero-actions">
+            <a href="{{ url_for('login') }}" class="hero-btn hero-btn--primary">ログイン</a>
+            <a href="{{ url_for('signup') }}" class="hero-btn hero-btn--ghost">サインアップ</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
